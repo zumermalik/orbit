@@ -1,0 +1,17 @@
+services:
+  # This tells Orbit to listen for requests directly to localhost:9000
+  # and proxy them to the dummy python server on 8080
+  localhost:9000:
+    target: "http://localhost:8080"
+    cors: true
+    latency: "200ms" 
+    auth: "mock-jwt"
+
+  # We'll leave these here as examples of how to route multiple services
+  web.orbit.local:
+    target: "http://localhost:3000"
+    cors: false
+
+  webhooks.orbit.local:
+    target: "http://localhost:4000"
+    cors: true
