@@ -32,3 +32,40 @@ go build -o orbit ./cmd/orbit/main.go
 ```bash
 ./orbit
 ```
+
+
+## Installation
+
+Install the `orbit` binary globally using the Go toolchain:
+
+```bash
+go install github.com/zumermalik/orbit/cmd/orbit@latest
+```
+
+*Note: Ensure your `GOPATH/bin` is included in your system `PATH` to execute the binary from any directory.*
+
+```bash
+export PATH=$PATH:$(go env GOPATH)/bin
+```
+
+## Usage
+
+Orbit can be invoked directly from any project directory. It follows a specific priority logic for configuration: **CLI Flags > `orbit.yaml` > Auto-Discovery.**
+
+### 1. Auto-Discovery (Zero-Config)
+If no flags are passed and no config file exists, Orbit scans common ports (3000, 8080, 5173, etc.) and builds a routing table automatically:
+```bash
+orbit
+```
+
+### 2. Manual Target Override
+Quickly proxy a single service without a configuration file:
+```bash
+orbit --target http://localhost:8080 --port 9000
+```
+
+### 3. Declarative Configuration
+Create an `orbit.yaml` in your root directory for complex multi-service routing:
+```bash
+orbit
+```
